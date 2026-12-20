@@ -152,6 +152,17 @@ def main():
     second.metric("Crack area", f"{result['crack_area_percent']:.2f}%")
     third.metric("Processing time", f"{result['seconds'] * 1000:.0f} ms")
 
+    if result["crack_area_percent"] > 20.0:
+        st.warning(
+            f"This mask covers about {result['crack_area_percent']:.1f}% of the "
+            "image. On the project's held-out test images the same pipeline "
+            "averages 5.9%, because those are close-ups of a crack. A much "
+            "larger area usually means the photo includes a background, a "
+            "shadow or uneven lighting, and the adaptive threshold is marking "
+            "the surface texture as well. Treat the crack area as an estimate, "
+            "not a measurement."
+        )
+
     st.caption(
         f"Configuration: median kernel {SMOOTHING_KERNEL}, adaptive block "
         f"{ADAPTIVE_BLOCK_SIZE}, C = {ADAPTIVE_C}. The same frozen "
